@@ -1,0 +1,420 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/barlow-condensed.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/dm-sans.ttf') format('truetype');
+}
+/* A continuous, six-shot scroll story. The canvas stays pinned throughout. */
+.cinematic-experience {
+  height: 900svh;
+  min-height: 0;
+}
+.cinematic-experience .experience-sticky {
+  height: 100svh;
+  min-height: 600px;
+  isolation: isolate;
+}
+.cinematic-experience .hero-scene {
+  inset: 5% 0 7%;
+  width: 100%;
+  height: 88%;
+  pointer-events: none;
+  z-index: 1;
+}
+.cinematic-experience .hero-grid {
+  opacity: 0.5;
+}
+.cinematic-experience .hero-glow {
+  top: 35%;
+  left: 40%;
+  width: 50%;
+  height: 35%;
+  opacity: 0.7;
+}
+.cinematic-experience .background-type {
+  top: 19%;
+  left: 37%;
+  font-size: 37vw;
+  opacity: 0.45;
+}
+.cinematic-experience .hero-copy,
+.cinematic-experience .chapter-copy {
+  left: 6.5%;
+  top: 29%;
+  width: 43%;
+  z-index: 3;
+}
+.cinematic-experience .hero-copy h1,
+.cinematic-experience .chapter-copy h2 {
+  font-size: clamp(64px, 6.9vw, 112px);
+  line-height: 0.98;
+}
+.cinematic-experience .hero-copy > p,
+.cinematic-experience .chapter-copy > p {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 365px;
+  color: #aeb8c5;
+}
+.cinematic-experience .chapter-copy h2 {
+  margin: 24px 0;
+  font-size: clamp(60px, 6vw, 100px);
+}
+.cinematic-experience .chapter-copy h2 span {
+  color: #75acfa;
+}
+.cinematic-experience .eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.cinematic-experience .primary-button {
+  font-size: 14px;
+  padding: 17px 23px;
+}
+.cinematic-experience .hero-mini-label {
+  margin-top: 28px;
+}
+.cinematic-experience .hero-mini-label > span:last-child {
+  font-size: 10px;
+}
+.cinematic-experience .chapter-visible {
+  animation: chapter-enter 0.6s both;
+}
+.chapter-fact {
+  display: block;
+  color: #76acfa;
+  margin-top: 24px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  line-height: 1.8;
+}
+.chapter-copy > .primary-button {
+  margin-top: 25px;
+}
+.story-label {
+  position: absolute;
+  top: 17%;
+  left: 6.5%;
+  right: 6.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+  pointer-events: none;
+}
+.story-label > span:first-child {
+  text-transform: uppercase;
+  color: #80b3ff;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+.story-label > span:last-child {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #818d9e;
+}
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #43546a;
+  background: #0e1925b3;
+  color: #c3d1e3;
+  font-size: 12px;
+  pointer-events: auto;
+}
+.motion-toggle:hover:not(:disabled) {
+  background: #223751;
+}
+.motion-toggle:disabled {
+  opacity: 0.7;
+}
+.cinematic-experience .scene-caption {
+  top: auto;
+  bottom: 25%;
+  right: 6.5%;
+  font-size: 10px;
+}
+.chapter-navigation {
+  position: absolute;
+  z-index: 5;
+  right: 2%;
+  top: 39%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.chapter-navigation button {
+  width: 115px;
+  min-height: 36px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  color: #b9c4d4;
+}
+.chapter-navigation button span {
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.chapter-navigation button i {
+  width: 18px;
+  height: 2px;
+  background: #57606d;
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+.chapter-navigation button[aria-current] i {
+  width: 30px;
+  background: #68a5ff;
+}
+.chapter-navigation button:hover span,
+.chapter-navigation button:focus-visible span {
+  opacity: 1;
+}
+.cinematic-experience .hero-bottom {
+  bottom: 11.5%;
+}
+.cinematic-experience .hero-stats strong {
+  font-size: 43px;
+}
+.cinematic-experience .hero-stats strong span {
+  font-size: 13px;
+}
+.cinematic-experience .hero-stats small {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+.cinematic-experience .paint-swatch {
+  width: 28px;
+  height: 28px;
+}
+.cinematic-experience .paint-options {
+  gap: 17px;
+}
+.cinematic-experience .paint-name {
+  font-size: 12px;
+}
+.cinematic-experience .scroll-cue {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+.cinematic-experience .chapter-index {
+  font-size: 12px;
+}
+.cinematic-experience .scroll-progress {
+  height: 3px;
+  z-index: 6;
+}
+@keyframes chapter-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .cinematic-experience .hero-copy h1,
+  .cinematic-experience .chapter-copy h2 {
+    font-size: 7.4vw;
+  }
+  .cinematic-experience .hero-copy > p,
+  .cinematic-experience .chapter-copy > p {
+    max-width: 290px;
+  }
+  .cinematic-experience .hero-stats > div {
+    padding: 0 22px;
+  }
+  .cinematic-experience .hero-stats > div:first-child {
+    padding-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .cinematic-experience {
+    height: 760svh;
+  }
+  .cinematic-experience .experience-sticky {
+    min-height: 640px;
+  }
+  .cinematic-experience .hero-copy,
+  .cinematic-experience .chapter-copy {
+    top: 18%;
+    left: 7%;
+    width: 86%;
+  }
+  .cinematic-experience .hero-copy h1,
+  .cinematic-experience .chapter-copy h2 {
+    font-size: clamp(48px, 12vw, 78px);
+    margin: 13px 0 12px;
+  }
+  .cinematic-experience .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+  }
+  .cinematic-experience .hero-copy > p,
+  .cinematic-experience .chapter-copy > p {
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 390px;
+  }
+  .cinematic-experience .hero-copy > p br {
+    display: none;
+  }
+  .cinematic-experience .hero-copy > .primary-button {
+    margin-top: 15px;
+    padding: 11px 16px;
+    font-size: 12px;
+  }
+  .cinematic-experience .hero-scene {
+    top: 39%;
+    left: 0;
+    width: 100%;
+    height: 43%;
+  }
+  .cinematic-experience .hero-glow {
+    top: 48%;
+    left: 15%;
+    width: 70%;
+    height: 20%;
+  }
+  .cinematic-experience .background-type {
+    top: 44%;
+    left: 16%;
+    font-size: 73vw;
+  }
+  .story-label {
+    left: 7%;
+    top: 13%;
+    right: 7%;
+  }
+  .story-label > span:first-child {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+  .story-label > span:last-child {
+    display: none;
+  }
+  .chapter-fact {
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .chapter-copy > .primary-button {
+    font-size: 12px;
+    padding: 11px 16px;
+    margin-top: 12px;
+  }
+  .cinematic-experience .scene-caption {
+    display: none;
+  }
+  .chapter-navigation {
+    top: 51%;
+    right: 2%;
+    gap: 0;
+  }
+  .chapter-navigation button {
+    width: 44px;
+    min-height: 28px;
+    padding-right: 5px;
+  }
+  .chapter-navigation button span {
+    display: none;
+  }
+  .chapter-navigation button i {
+    width: 12px;
+  }
+  .chapter-navigation button[aria-current] i {
+    width: 22px;
+  }
+  .cinematic-experience .hero-bottom {
+    bottom: 11%;
+    left: 7%;
+    right: 7%;
+  }
+  .cinematic-experience .hero-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cinematic-experience .hero-stats > div {
+    padding: 0 17px;
+  }
+  .cinematic-experience .hero-stats > div:first-child {
+    padding-left: 0;
+  }
+  .cinematic-experience .hero-stats > div:last-child {
+    padding-right: 0;
+  }
+  .cinematic-experience .hero-stats strong {
+    font-size: 35px;
+  }
+  .cinematic-experience .hero-stats strong span {
+    font-size: 11px;
+  }
+  .cinematic-experience .hero-stats small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .cinematic-experience .hero-bottom .paint-picker {
+    bottom: 76px;
+    right: 0;
+    gap: 9px;
+  }
+  .cinematic-experience .paint-swatch {
+    width: 22px;
+    height: 22px;
+  }
+  .cinematic-experience .paint-options {
+    gap: 15px;
+  }
+  .cinematic-experience .hero-bottom .paint-name {
+    font-size: 10px;
+  }
+  .cinematic-experience .scroll-cue {
+    bottom: 4.3%;
+    font-size: 8px;
+    max-width: 75%;
+    gap: 8px;
+    letter-spacing: 0.8px;
+  }
+  .cinematic-experience .chapter-index {
+    bottom: 4.5%;
+    font-size: 10px;
+  }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+  .cinematic-experience .hero-copy,
+  .cinematic-experience .chapter-copy {
+    top: 26%;
+  }
+  .cinematic-experience .hero-copy h1,
+  .cinematic-experience .chapter-copy h2 {
+    font-size: 65px;
+  }
+  .cinematic-experience .hero-mini-label {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-experience .chapter-visible {
+    animation: none;
+  }
+}
