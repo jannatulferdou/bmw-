@@ -1,12 +1,13 @@
 import { Suspense, useEffect, useMemo, useRef, useState, Component } from 'react'
 import type { ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { ContactShadows, Environment, Lightformer, useGLTF, useProgress } from '@react-three/drei'
+import { ContactShadows, Environment, Lightformer, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { cameraSegment } from './experience'
 import type { VehicleView } from './data/vehicle'
 import { ViewerCamera } from './components/ViewerCamera'
 import { InteriorModel } from './components/InteriorModel'
+import { StaticPreview } from './components/StaticPreview'
 
 export interface SceneProps {
   color: string
@@ -233,14 +234,15 @@ function VehicleStage(props: Props & { onReady: (value: boolean) => void }) {
   )
 }
 
-class SceneBoundary extends Component<{ children: ReactNode }, { error: boolean }> {
+class SceneBoundary extends Component<{ children: ReactNode; color: string }, { error: boolean }> {
   state = { error: false }
   static getDerivedStateFromError() {
     return { error: true }
   }
   render() {
     return this.state.error ? (
-      <SceneFallback
+      <StaticPreview
+        color={this.props.color}
         onRetry={() => {
           useGLTF.clear('/bmw-m4.glb')
           this.setState({ error: false })
@@ -250,21 +252,6 @@ class SceneBoundary extends Component<{ children: ReactNode }, { error: boolean 
       this.props.children
     )
   }
-}
-
-function SceneFallback({ onRetry }: { onRetry: () => void }) {
-  return (
-    <div className="scene-fallback" role="alert">
-      <span className="fallback-model" aria-hidden="true">
-        M4
-      </span>
-      <strong>3D preview unavailable</strong>
-      <p>Try again, or continue exploring the specifications and configuration.</p>
-      <button className="secondary-button" onClick={onRetry}>
-        Retry 3D preview
-      </button>
-    </div>
-  )
 }
 
 function ContextMonitor({ onLost }: { onLost: () => void }) {
@@ -278,18 +265,6 @@ function ContextMonitor({ onLost }: { onLost: () => void }) {
     return () => gl.domElement.removeEventListener('webglcontextlost', lost)
   }, [gl, onLost])
   return null
-}
-
-function ModelLoading() {
-  const progress = useProgress((state) => state.progress)
-  return (
-    <div className="model-loading" role="status">
-      <span />
-      <span>
-        PREPARING YOUR M EXPERIENCE <b aria-hidden="true">{Math.round(progress)}%</b>
-      </span>
-    </div>
-  )
 }
 
 function SceneCanvas(props: Props) {
@@ -310,7 +285,8 @@ function SceneCanvas(props: Props) {
   }, [contextLost])
   if (contextLost)
     return (
-      <SceneFallback
+      <StaticPreview
+        color={props.color}
         onRetry={() => {
           setReady(false)
           setContextLost(false)
@@ -320,7 +296,11 @@ function SceneCanvas(props: Props) {
   return (
     <>
       <div className="scene-root" ref={container}>
-        {!ready && <ModelLoading />}
+        {!ready && (
+          <div className="poster-loading model-loading">
+            <StaticPreview color={props.color} />
+          </div>
+        )}
         <Canvas
           frameloop={active && pageVisible ? 'demand' : 'never'}
           dpr={[1, 1.5]}
@@ -352,7 +332,7 @@ function SceneCanvas(props: Props) {
 
 export default function CarScene(props: SceneProps) {
   return (
-    <SceneBoundary>
+    <SceneBoundary color={props.color}>
       <SceneCanvas {...props} />
     </SceneBoundary>
   )

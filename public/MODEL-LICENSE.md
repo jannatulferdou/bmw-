@@ -1,5 +1,11 @@
 # 3D Model Attribution
 
+## Studio preview images
+
+The four `m4-*.webp` images are locally rendered stills of the same licensed model below, with adjusted paint and studio lighting. They retain the same CC BY 4.0 attribution. They provide a lightweight exterior preview while 3D loads or when WebGL/model loading is unavailable; they do not represent live camera, wheel, or cabin changes.
+
+Regenerate with the development server running on port 5188: `node scripts/capture-posters.mjs`.
+
 This website uses the 3,886,832-byte web derivative from [lukaizj/car-mod-saas](https://github.com/lukaizj/car-mod-saas), stored locally as `bmw-m4.glb`. The model's paint, glass, and wheel materials are adjusted at runtime. The upstream attribution and optimization notes are preserved below.
 
 ## BMW M4 Competition M Package

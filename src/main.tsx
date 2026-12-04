@@ -5,6 +5,7 @@ import './styles.css'
 import './cinematic.css'
 import './configurator.css'
 import './features.css'
+import './preview.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

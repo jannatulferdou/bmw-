@@ -1,11 +1,12 @@
 import { Component, lazy, Suspense, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { SceneProps } from '../CarScene'
+import { StaticPreview } from './StaticPreview'
 
 const createScene = () => lazy(() => import('../CarScene'))
 
 class PreviewBoundary extends Component<
-  { children: ReactNode; onRetry: () => void },
+  { children: ReactNode; onRetry: () => void; color: string },
   { failed: boolean }
 > {
   state = { failed: false }
@@ -14,15 +15,7 @@ class PreviewBoundary extends Component<
   }
   render() {
     if (this.state.failed)
-      return (
-        <div className="scene-fallback" role="alert">
-          <strong>Preview could not load</strong>
-          <p>Your configuration is still available below.</p>
-          <button className="secondary-button" onClick={this.props.onRetry}>
-            Retry preview
-          </button>
-        </div>
-      )
+      return <StaticPreview color={this.props.color} onRetry={this.props.onRetry} />
     return this.props.children
   }
 }
@@ -32,6 +25,7 @@ export function ScenePreview(props: SceneProps) {
   const CarScene = preview.Scene
   return (
     <PreviewBoundary
+      color={props.color}
       key={preview.attempt}
       onRetry={() =>
         // A new lazy component discards React's cached import rejection, without
@@ -41,9 +35,8 @@ export function ScenePreview(props: SceneProps) {
     >
       <Suspense
         fallback={
-          <div className="model-loading" role="status">
-            <span />
-            <span>LOADING THE 3D EXPERIENCE</span>
+          <div className="poster-loading model-loading">
+            <StaticPreview color={props.color} />
           </div>
         }
       >

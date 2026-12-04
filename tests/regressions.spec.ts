@@ -66,7 +66,7 @@ test('resize preserves orbit and zoom and zoom can still be reversed', async ({ 
 test('retrying a failed scene import keeps unsent enquiry details', async ({ page }) => {
   await page.route('**/src/CarScene.tsx*', (route) => route.abort())
   await page.goto('/')
-  await expect(page.getByText('Preview could not load').first()).toBeVisible()
+  await expect(page.locator('.hero-scene .static-preview[data-mode="fallback"]')).toBeVisible()
   await page.getByRole('textbox', { name: 'Full name', exact: true }).fill('Test Visitor')
   await page
     .getByRole('textbox', { name: 'Email address', exact: true })
@@ -74,7 +74,7 @@ test('retrying a failed scene import keeps unsent enquiry details', async ({ pag
   await page.unroute('**/src/CarScene.tsx*')
   await page
     .locator('.hero-scene')
-    .getByRole('button', { name: 'Retry preview', exact: true })
+    .getByRole('button', { name: 'Try interactive view', exact: true })
     .click()
   await expect(page.locator('.hero-scene canvas')).toBeVisible({ timeout: 45_000 })
   await expect(page.locator('.hero-scene .model-loading')).toHaveCount(0, { timeout: 45_000 })

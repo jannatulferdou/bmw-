@@ -84,11 +84,14 @@ test('saved choices, shared builds, camera controls, specs and downloads work', 
 test('failed model can be retried without losing the rest of the page', async ({ page }) => {
   await page.route('**/bmw-m4.glb', (route) => route.abort())
   await page.goto('/')
-  await expect(page.getByText('3D preview unavailable', { exact: true })).toBeVisible({
+  await expect(page.locator('.hero-scene .static-preview[data-mode="fallback"]')).toBeVisible({
     timeout: 45_000,
   })
   await page.unroute('**/bmw-m4.glb')
-  await page.getByRole('button', { name: 'Retry 3D preview', exact: true }).click()
+  await page
+    .locator('.hero-scene')
+    .getByRole('button', { name: 'Try interactive view', exact: true })
+    .click()
   await expect(page.locator('.hero-scene canvas')).toBeVisible({ timeout: 45_000 })
   await expect(page.locator('.model-loading')).toHaveCount(0, { timeout: 45_000 })
   await expect(page.locator('.scene-fallback')).toHaveCount(0)
