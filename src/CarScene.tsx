@@ -15,6 +15,7 @@ export interface SceneProps {
   progress?: number
   interactive?: boolean
   reducedMotion?: boolean
+  motionPaused?: boolean
   view?: VehicleView
   zoom?: number
   resetToken?: number
@@ -30,6 +31,7 @@ function Car({
   progress = 0,
   interactive = false,
   reducedMotion = false,
+  motionPaused = false,
   onReady,
 }: Props & { onReady: (value: boolean) => void }) {
   const { scene } = useGLTF('/bmw-m4.glb')
@@ -78,7 +80,7 @@ function Car({
   }, [onReady, invalidate])
   useEffect(() => {
     invalidate()
-  }, [progress, invalidate])
+  }, [progress, reducedMotion, motionPaused, invalidate])
   useEffect(
     () => () => {
       // Geometry and textures belong to useGLTF's shared cache; only clones are ours.
@@ -111,7 +113,7 @@ function Car({
   }, [color, wheelColor, model, invalidate])
 
   useFrame((state, delta) => {
-    if (!ref.current) return
+    if (!ref.current || motionPaused) return
     const shot = cameraSegment(progress)
     const target =
       interactive || reducedMotion
@@ -130,15 +132,27 @@ function Car({
   )
 }
 
-function CameraRig({ progress = 0, reducedMotion = false }: Props) {
+function CameraRig({ progress = 0, reducedMotion = false, motionPaused = false }: Props) {
   const { camera, invalidate, size } = useThree()
   const look = useRef(new THREE.Vector3(0, 0.35, 0))
   useEffect(() => {
     invalidate()
-  }, [progress, reducedMotion, size, invalidate])
+  }, [progress, reducedMotion, motionPaused, size, invalidate])
   useFrame((state, delta) => {
-    const shot = cameraSegment(reducedMotion ? 0 : progress)
     const compact = size.width < 760
+    // Resizing still needs a fresh projection even while the pose is paused.
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.setViewOffset(
+        size.width,
+        size.height,
+        compact ? 0 : -size.width * 0.16,
+        compact ? -size.height * 0.02 : 0,
+        size.width,
+        size.height,
+      )
+    }
+    if (motionPaused) return
+    const shot = cameraSegment(reducedMotion ? 0 : progress)
     const dt = Math.min(delta, 0.05)
     let moving = false
     for (const [i, axis] of (['x', 'y', 'z'] as const).entries()) {
@@ -159,15 +173,6 @@ function CameraRig({ progress = 0, reducedMotion = false }: Props) {
     if (camera instanceof THREE.PerspectiveCamera) {
       const fov = THREE.MathUtils.lerp(shot.from.fov, shot.to.fov, shot.blend)
       camera.fov = reducedMotion ? fov : THREE.MathUtils.damp(camera.fov, fov, 6, dt)
-      // Offset the subject to leave clear space for the story copy.
-      camera.setViewOffset(
-        size.width,
-        size.height,
-        compact ? 0 : -size.width * 0.16,
-        compact ? -size.height * 0.02 : 0,
-        size.width,
-        size.height,
-      )
       camera.updateProjectionMatrix()
       moving ||= Math.abs(camera.fov - fov) > 0.001
     }

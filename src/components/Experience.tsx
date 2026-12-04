@@ -11,6 +11,7 @@ export function Experience({
   reducedMotion,
   wheelColor,
   systemReducedMotion,
+  motionPaused,
   onToggleMotion,
 }: {
   paint: number
@@ -18,6 +19,7 @@ export function Experience({
   reducedMotion: boolean
   wheelColor: string
   systemReducedMotion: boolean
+  motionPaused: boolean
   onToggleMotion: () => void
 }) {
   const { experienceRef, progress, goToChapter } = useScrollStory(reducedMotion)
@@ -92,7 +94,8 @@ export function Experience({
             color={paints[paint].color}
             wheelColor={wheelColor}
             progress={progress}
-            reducedMotion={reducedMotion}
+            reducedMotion={systemReducedMotion}
+            motionPaused={motionPaused && !systemReducedMotion}
           />
         </div>
         <div className="story-label">

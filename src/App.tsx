@@ -31,6 +31,7 @@ export default function App() {
           setPaint={setPaint}
           reducedMotion={reducedMotion}
           systemReducedMotion={systemReducedMotion}
+          motionPaused={motionPaused}
           onToggleMotion={() => setMotionPaused((paused) => !paused)}
           wheelColor={wheelFinishes.find((finish) => finish.id === configuration.wheels)!.color}
         />

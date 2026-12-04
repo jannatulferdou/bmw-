@@ -35,33 +35,46 @@ export function ViewerCamera({
   const lastOrbitStep = useRef(orbitRequest?.step)
   const { camera, invalidate } = useThree()
   const compact = useThree((state) => state.size.width < 650)
-  useEffect(() => {
-    const selected = views[view]
-    if (camera instanceof PerspectiveCamera) {
-      camera.fov = view === 'cockpit' ? 65 : 30
-      camera.updateProjectionMatrix()
-    }
-    camera.position.set(...selected.position)
-    if (view === 'cabin' && compact) {
-      for (const [index, axis] of (['x', 'y', 'z'] as const).entries()) {
-        camera.position[axis] =
-          selected.target[index] + (selected.position[index] - selected.target[index]) * 1.3
-      }
-    }
-    controls.current?.target.set(...selected.target)
-    controls.current?.update()
-    previousZoom.current = 0
-    invalidate()
-  }, [view, resetToken, compact, camera, invalidate])
-
+  const previousSetup = useRef<{
+    view: VehicleView
+    resetToken: number
+    camera: typeof camera
+    compact: boolean
+  } | null>(null)
   useEffect(() => {
     const orbit = controls.current
     if (!orbit) return
+    const previous = previousSetup.current
+    const reset =
+      !previous ||
+      previous.view !== view ||
+      previous.resetToken !== resetToken ||
+      previous.camera !== camera
+    if (reset) {
+      const selected = views[view]
+      if (camera instanceof PerspectiveCamera) {
+        camera.fov = view === 'cockpit' ? 65 : 30
+        camera.updateProjectionMatrix()
+      }
+      camera.position.set(...selected.position)
+      orbit.target.set(...selected.target)
+      if (view === 'cabin' && compact) {
+        camera.position.sub(orbit.target).multiplyScalar(1.3).add(orbit.target)
+      }
+      previousZoom.current = 0
+    } else if (view === 'cabin' && previous.compact !== compact) {
+      // Reframe the cabin without losing the user's orbit or zoom level.
+      camera.position
+        .sub(orbit.target)
+        .multiplyScalar(compact ? 1.3 : 1 / 1.3)
+        .add(orbit.target)
+    }
     zoomAroundTarget(camera.position, orbit.target, previousZoom.current, zoom)
     previousZoom.current = zoom
+    previousSetup.current = { view, resetToken, camera, compact }
     orbit.update()
     invalidate()
-  }, [zoom, view, resetToken, camera, invalidate])
+  }, [zoom, view, resetToken, compact, camera, invalidate])
 
   useEffect(() => {
     const orbit = controls.current
